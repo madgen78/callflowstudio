@@ -41,7 +41,7 @@ This is where Call Flow Studio stops being a diagram and starts being the tool y
 - **Undo.** Something a PBX admin UI doesn't give you, and Call Flow Studio does.
 - **Jump straight to the config.** Click a node and open it in FreePBX at the exact edit screen for that IVR, queue, ring group, or extension, with no hunting through the admin menus.
 - **Flip Call Flow Controls from the graph.** Toggle day and night mode on the canvas instead of hunting for a feature code. No more "who switched the phones?"
-- **Every edit goes through FreePBX itself.** Changes are written with FreePBX's own module functions and the standard *Apply Config*, the same path the admin GUI uses, so the astdb keys, dependent tables, and reload flags all happen exactly as they should.
+- **Edits are real FreePBX changes.** They show up on FreePBX's own pages and go live with *Apply Config*.
 
 ## On VitalPBX
 
@@ -49,7 +49,7 @@ Read-only, by design. Call Flow Studio renders VitalPBX 3 and 4 flows with the s
 
 ## Safe by design
 
-Call Flow Studio runs entirely on your own PBX, served from `/cfstudio/` on the box itself. There is no cloud component, no external service rendering your call flows, and nothing about your dial plan ever leaves the machine. It never makes raw, out-of-band database writes on any platform.
+Call Flow Studio runs entirely on your own PBX, served from `/cfstudio/` on the box itself. There is no cloud component, no external service rendering your call flows, and nothing about your dial plan ever leaves the machine.
 
 ## Supported platforms
 
