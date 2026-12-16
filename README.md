@@ -24,13 +24,13 @@ Phone-system admins read their dial plan backward — clicking destination by de
 ## On every platform
 
 - **Every route, rendered.** Inbound routes, time conditions, IVRs, ring groups, queues, announcements — the real path your calls take, laid out as a graph you can actually follow.
-- **Live status, on every node.** Extension nodes paint a registration dot in real time: green for registered, red for offline, amber for DND, purple for call forward. Queue and ring-group rows show the same per member, pulled from the Asterisk Manager Interface on every graph load.
+- **Live status, on every node.** Extension nodes show a registration dot, green for registered and red for offline, with amber and purple chips beside it for DND and call forward. On queue and ring-group rows, each member gets its own status dot. Read live each time the graph loads.
 - **Time travel.** Simulate any date and time. The graph dims the paths that wouldn't fire and highlights the one that would, so "what happens during the company event next Tuesday afternoon?" is a question you answer by picking a time instead of tracing it by hand.
 - **Hide any branch.** Big call flows get unreadable. Collapse everything downstream of a node and the diagram shrinks to the path you care about. A hidden branch is remembered by what it points at, so it stays hidden in every flow that reaches it. Nothing is deleted, and you can reveal it any time.
 - **Sticky notes and edge annotations.** Paste context directly on the canvas: checklists, URLs, inline comments on edges. Every note records who wrote it and when.
 - **Export for humans.** PNG with a destination and timestamp stamp, at full quality or sanitized with PII blacked out, for diagrams that travel beyond the PBX owner.
 - **Give access without giving the keys.** Call Flow Studio runs its own user system, separate from your PBX admin auth. Three roles: admins manage everything, technicians change dial plans, and read-only users can pan, zoom, search, and reload but never edit. No user of any role can touch SIP trunks, system settings, or delete extensions.
-- **In-Use-By reverse walk.** Pick any destination, a time condition, an IVR, a queue, and Call Flow Studio walks every module's destination columns backwards to show everything that points at it. Phantom references stop being phantoms.
+- **What else points here.** Pick any node, a time condition, an IVR, a queue, and Call Flow Studio shows everything that sends calls to it, so you know what a change would break before you make it.
 - **Speaks your language.** The interface is fully localized in 12 languages, picked at install or per user.
 
 ## On FreePBX, you can also edit
@@ -55,12 +55,12 @@ Call Flow Studio runs entirely on your own PBX, served from `/cfstudio/` on the 
 
 | Platform | Versions | Capability |
 |---|---|---|
-| **FreePBX** | 14, 15, 16, 17 (and FreePBX-based distributions) | Visualize + edit |
+| **FreePBX** | 16, 17 (and FreePBX-based distributions) | Visualize + edit |
 | **VitalPBX** | 3 and 4 | Visualize (read-only) |
 
-Auto-detected at install — one package covers all of the above.
+Auto-detected at install: one package covers all of the above. A PBX on FreePBX 14 or 15 that already has Call Flow Studio keeps updating, but a new install needs FreePBX 16 or newer.
 
-**You don't need a deployment ID.** Call Flow Studio is not a FreePBX module and is not distributed through the FreePBX module store, so none of the commercial-module machinery applies. It installs alongside your PBX at `/cfstudio/` and identifies FreePBX by its configuration file, not by registration status. No deployment ID, no Sangoma account, no portal entitlement. A self-built FreePBX, a distribution rebuild, an unregistered box, or an older install that predates all of it works exactly the same. Nothing appears in Module Admin, and FreePBX module updates leave it untouched.
+**You don't need a deployment ID.** Call Flow Studio is not a FreePBX module and is not distributed through the FreePBX module store, so none of the commercial-module machinery applies. It installs alongside your PBX at `/cfstudio/` and doesn't care whether the box is registered with anyone. No deployment ID, no Sangoma account, no portal entitlement. A self-built FreePBX, a distribution rebuild, an unregistered box, or an older install that predates all of it works exactly the same. Nothing appears in Module Admin, and FreePBX module updates leave it untouched.
 
 ## Pricing
 
